@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BetTracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+ 
+  <header>
+    <div class="logo">BET<span>TRACKER</span></div>
+    <div class="header-stats">
+      <div class="stat">
+        <span class="stat-label">BANKROLL</span>
+        <span class="stat-value" id="header-bankroll">€0.00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">ALL TIME P/L</span>
+        <span class="stat-value" id="header-pl">€0.00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">WIN RATE</span>
+        <span class="stat-value" id="header-winrate">0%</span>
+      </div>
+    </div>
+  </header>
+ 
+  <main>
+    <nav class="tab-bar">
+      <button class="tab active" data-tab="bets">BETS</button>
+      <button class="tab" data-tab="calendar">CALENDAR</button>
+    </nav>
+ 
+    <!-- BETS TAB -->
+    <section id="tab-bets" class="tab-content active">
+ 
+      <div class="add-bet-card">
+        <h2>NEW BET</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Description</label>
+            <input type="text" id="bet-desc" placeholder="e.g. Man Utd to win" />
+          </div>
+          <div class="form-group">
+            <label>Stake (€)</label>
+            <input type="number" id="bet-stake" placeholder="0.00" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Potential Return (€)</label>
+            <input type="number" id="bet-return" placeholder="0.00" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="bet-date" />
+          </div>
+        </div>
+        <button class="btn-add" id="btn-add-bet">+ ADD BET</button>
+      </div>
+ 
+      <div class="bets-list" id="bets-list">
+        <!-- Bets rendered here -->
+      </div>
+    </section>
+ 
+    <!-- CALENDAR TAB -->
+    <section id="tab-calendar" class="tab-content">
+      <div class="calendar-header">
+        <button id="cal-prev">&#8592;</button>
+        <h2 id="cal-month-label">Month Year</h2>
+        <button id="cal-next">&#8594;</button>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+      <div class="month-summary" id="month-summary"></div>
+    </section>
+  </main>
+ 
+  <!-- Day Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="day-modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <h3 id="modal-date-title"></h3>
+      <div id="modal-bets-list"></div>
+      <div class="modal-summary" id="modal-summary"></div>
+    </div>
+  </div>
+ 
+  <script src="storage.js"></script>
+  <script src="bets.js"></script>
+  <script src="calendar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
